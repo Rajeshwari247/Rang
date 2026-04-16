@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Ashtadala – The Fading Lotus</title>
+
+  <!-- A-Frame -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aframe/1.4.2/aframe.min.js"></script>
+
+  <!-- ✅ FIXED AR.js (stable CDN, no 404) -->
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"></script>
+
+  <!-- ✅ Firebase COMPAT (matches your code) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <style>
+    body { margin: 0; overflow: hidden; font-family: sans-serif; }
+    #splash { position: fixed; inset: 0; background: black; color: white;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; }
+    button { padding: 12px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<div id="splash">
+  <h2>🪷 Ashtadala</h2>
+  <input id="player-name" placeholder="Enter name" />
+  <button onclick="startGame()">Start</button>
+</div>
+
+<a-scene
+  id="ar-scene"
+  embedded
+  vr-mode-ui="enabled: false"
+  renderer="logarithmicDepthBuffer: true;"
+  arjs="sourceType: webcam; facingMode: environment; debugUIEnabled: false;"
+>
+  <a-marker type="barcode" value="0">
+    <a-box color="red"></a-box>
+  </a-marker>
+  <a-marker type="barcode" value="1">
+    <a-box color="blue"></a-box>
+  </a-marker>
+
+  <a-entity camera></a-entity>
+</a-scene>
+
+<script>
+/* ✅ YOUR REAL FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyBLimRgK57vbG5LW4VZ663y-H6soy5aLX0",
+  authDomain: "rangoli-2-3b857.firebaseapp.com",
+  databaseURL: "https://rangoli-2-3b857-default-rtdb.firebaseio.com",
+  projectId: "rangoli-2-3b857",
+  storageBucket: "rangoli-2-3b857.appspot.com",
+  messagingSenderId: "994126645363",
+  appId: "1:994126645363:web:fe1f0822b7ce6c437f8206"
+};
+
+let db;
+try {
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.database();
+  console.log("Firebase connected");
+} catch(e) {
+  console.warn("Firebase failed", e);
+}
+
+function startGame() {
+  document.getElementById("splash").style.display = "none";
+}
+</script>
+
+</body>
+</html>
